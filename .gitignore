@@ -1,0 +1,85 @@
+# StrikeDepth .gitignore
+# last updated: me, probably drunk, sometime in Q1
+# if something is leaking into prod commits again, add it here and yell at me
+
+# --- deps / build ---
+node_modules/
+dist/
+build/
+.next/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# java nonsense (Tomasz keeps pushing .class files, TOMASZ PLEASE READ THIS)
+*.class
+*.jar
+target/
+
+# --- IDE stuff ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- secrets / config --- DO NOT COMMIT THESE
+# серьозно, в прошлый раз было больно
+.env
+.env.local
+.env.*.local
+*.env
+config/secrets.yml
+config/local.yml
+secrets/
+*_credentials.json
+service_account*.json
+
+# stripe keys keep ending up here somehow (CR-2291 still open)
+*stripe*config*
+*payment_keys*
+
+# --- claim exports --- this is the big one, NEVER commit these
+# exports go to S3 via the uploader, not git. ask Priya if you forget the bucket name.
+exports/
+claim_exports/
+*.claim.json
+*.claim.csv
+*.claim_bundle.zip
+generated_claims/
+tmp_claims/
+reports/output/
+
+# --- logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- test artifacts ---
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+*.snap
+# TODO: decide if we keep fixtures in repo or not — blocked since Feb 19 (#441)
+# test/fixtures/real_incidents/   <-- these 100% cannot go in git, ever
+
+# --- misc ---
+*.tmp
+*.bak
+*.orig
+.cache/
+.parcel-cache/
+scratch/
+# mein persönlicher testordner, bitte nicht löschen
+felix_testing/
+local_run/
